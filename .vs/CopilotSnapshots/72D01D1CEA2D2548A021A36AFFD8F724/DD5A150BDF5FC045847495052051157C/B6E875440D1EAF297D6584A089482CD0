@@ -1,0 +1,186 @@
+﻿# Simple Report with Cover Page - DynamicPDF ReportWriter Example
+
+## Overview
+
+This project demonstrates how to use **ceTe.DynamicPDF.CoreSuite.NET** (DynamicPDF ReportWriter) to generate professional PDF reports with a cover page. It showcases the library's layout engine capabilities for creating formatted documents with data binding.
+
+## Project Description
+
+**SimpleReportWithCoverPage** is a .NET 6 console application that:
+
+- Creates a multi-page PDF report with a professional cover page
+- Uses a DLEX (DynamicPDF Layout Exchange) template file for report design
+- Binds dynamic data (product information) to the report layout
+- Generates polished PDF documents with author and title metadata
+
+### Key Features
+
+- **Layout Engine Processing**: Uses `DocumentLayout` to load and process DLEX layout templates
+- **Data Binding**: Employs `NameValueLayoutData` for passing dynamic data to the report
+- **Professional Output**: Generates PDFs with document properties (author, title)
+- **Cover Page Support**: Demonstrates multi-page document creation with cover pages
+
+## Project Structure
+
+```
+SimpleReportWithCoverPage/
+├── Program.cs                            # Main entry point
+├── SimpleReportWithCoverPageExampleData.cs  # Sample product data
+├── SimpleReportWithCoverPage.dlex         # Report layout template (DLEX format)
+├── Northwind Logo.gif                     # Logo asset for the report
+└── SimpleReportWithCoverPage.csproj       # Project configuration
+```
+
+## Technology Stack
+
+- **Framework**: .NET 6
+- **PDF Library**: ceTe.DynamicPDF.CoreSuite.NET (v12.45.0)
+- **Language**: C#
+
+## Prerequisites
+
+- .NET 6 SDK or later
+- Visual Studio 2022 or compatible IDE (optional)
+- ceTe.DynamicPDF.CoreSuite.NET NuGet package (automatically restored)
+
+## How the PDF Library (DynamicPDF) is Used
+
+### 1. **Layout Template Loading**
+```csharp
+DocumentLayout layoutReport = new DocumentLayout("../../../SimpleReportWithCoverPage.dlex");
+```
+The application loads a DLEX layout file that defines the report's structure, including the cover page design and content sections.
+
+### 2. **Data Binding**
+```csharp
+NameValueLayoutData layoutData = new NameValueLayoutData();
+layoutData.Add("ReportCreatedFor", "Alex Smith");
+layoutData.Add("Products", SimpleReportWithCoverPageExampleData.Products);
+```
+Dynamic data (recipient name and product list) is bound to named placeholders in the layout template using key-value pairs.
+
+### 3. **Document Layout & Processing**
+```csharp
+Document document = layoutReport.Layout(layoutData);
+```
+The `Layout()` method processes the DLEX template with the provided data, creating a complete PDF document object.
+
+### 4. **Metadata Assignment**
+```csharp
+document.Author = "DynamicPDF ReportWriter";
+document.Title = "Simple Report Example";
+```
+PDF document properties are set for professional documentation and searchability.
+
+### 5. **PDF Generation**
+```csharp
+document.Draw("simpleReportWithCoverPage.pdf");
+```
+The final PDF is rendered and saved to disk.
+
+## Getting Started
+
+### Running the Application
+
+1. **Build the project:**
+   ```powershell
+   dotnet build
+   ```
+
+2. **Run the application:**
+   ```powershell
+   dotnet run
+   ```
+
+3. **Output:**
+   - The application will execute and generate `simpleReportWithCoverPage.pdf` in the output directory
+   - Console output will display: `Executing SimpleReportWithCoverPage Example!`
+
+### Output Location
+
+By default, the PDF is generated in the application's working directory as:
+```
+simpleReportWithCoverPage.pdf
+```
+
+## Understanding the DLEX Template
+
+The `SimpleReportWithCoverPage.dlex` file is an XML-based layout template that:
+
+- **Defines the report structure** with cover page and content sections
+- **Specifies data binding points** using placeholders like `${ReportCreatedFor}` and `${Products}`
+- **Controls formatting** including fonts, colors, spacing, and positioning
+- **Embeds assets** such as the company logo (Northwind Logo.gif)
+
+**Note:** To modify the report layout, design, or cover page, edit the DLEX file using ceTe's Layout Designer or directly as XML.
+
+## Sample Data
+
+The application includes sample product data from the Northwind database, including:
+- Product ID, Name, Quantity per Unit
+- Unit Price, Discontinuation Status
+
+This data is dynamically populated into the report's data table section.
+
+## DynamicPDF ReportWriter Benefits
+
+- ✅ **Template-Based Design**: Separate report design from application logic
+- ✅ **Data Binding**: Easy integration with .NET data objects
+- ✅ **Professional Output**: High-quality PDF generation
+- ✅ **Enterprise Features**: Metadata, compression, security options
+- ✅ **Performance**: Efficient processing for large datasets
+- ✅ **Multi-Page Support**: Seamless handling of complex, multi-page documents
+
+## Key DynamicPDF Library Components Used
+
+### ceTe.DynamicPDF Namespace
+- **Document** - The generated PDF document object
+  - Properties: `Author`, `Title`, `Subject`, etc.
+  - Method: `Draw(string filePath)` - Saves PDF to file
+  - Method: `Draw(Stream stream)` - Outputs to stream
+
+### ceTe.DynamicPDF.LayoutEngine Namespace
+- **DocumentLayout** - Manages DLEX template loading and processing
+  - Constructor: `DocumentLayout(string filePath)` - Loads DLEX template
+  - Method: `Layout(NameValueLayoutData data)` - Returns compiled `Document`
+
+- **NameValueLayoutData** - Data container for template binding
+  - Method: `Add(string key, object value)` - Binds data to template fields
+  - Supports scalar values and collections (List<T>)
+
+## Next Steps
+
+To extend this example:
+
+1. **Modify the DLEX template** to change report appearance or add new sections
+2. **Bind additional data sources** by adding more key-value pairs to `NameValueLayoutData`
+3. **Customize product data** in `SimpleReportWithCoverPageExampleData.cs`
+4. **Explore advanced features** such as:
+   - Conditional formatting
+   - Nested data binding
+   - Custom fonts and styling
+   - Multiple cover pages or sections
+
+## Resources
+
+- **Official Documentation**: [ceTe.DynamicPDF Documentation](https://www.dynamicpdf.com)
+- **NuGet Package**: [ceTe.DynamicPDF.CoreSuite.NET](https://www.nuget.org/packages/ceTe.DynamicPDF.CoreSuite.NET/)
+- **GitHub Repository**: [ReportWriter Examples](https://github.com/parvatikarMegha/ReportWriterExamples)
+
+## License
+
+This example project is provided as-is for educational and demonstration purposes. Please refer to your ceTe.DynamicPDF license agreement for usage terms.
+
+## Support
+
+For issues or questions:
+1. Check the official DynamicPDF documentation
+2. Review other examples in the ReportWriter Examples repository
+3. Contact ceTe Software support
+
+---
+
+**Version**: .NET 6  
+**Last Updated**: 2025  
+**Library Version**: ceTe.DynamicPDF.CoreSuite.NET 12.45.0
+- [.NET 6 Documentation](https://docs.microsoft.com/dotnet/core/)

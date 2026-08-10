@@ -1,0 +1,166 @@
+﻿# Invoice Report Example
+
+A .NET 6 console application that demonstrates how to generate professional PDF invoices using the **ceTe.DynamicPDF.CoreSuite.NET** library with dynamic layout engine capabilities.
+
+## Overview
+
+This project showcases the implementation of a PDF report generation system that combines a predefined **DynamicPDF Layout (DLEX)** template with structured order data to produce formatted PDF invoices. It demonstrates best practices for:
+
+- Using **ceTe.DynamicPDF** library for PDF document creation
+- Leveraging the **DocumentLayout** engine for template-based PDF generation
+- Binding data to layout templates using **NameValueLayoutData**
+- Generating professional business documents programmatically
+
+## Project Structure
+
+```
+InvoiceReport/
+├── Program.cs                  # Main entry point - orchestrates invoice generation
+├── InvoiceExampleData.cs       # Sample data models (Order, OrderDetail)
+├── Invoice.dlex               # DynamicPDF Layout template definition
+├── InvoiceTemplate.pdf        # Reference template/design
+└── InvoiceReport.csproj       # Project configuration (.NET 6)
+```
+
+## Technologies
+
+- **Language**: C# (.NET 6)
+- **PDF Library**: [ceTe.DynamicPDF.CoreSuite.NET v12.45.0](https://www.dynamicpdf.com/developers/csharp)
+  - `ceTe.DynamicPDF` - Core PDF generation namespace
+  - `ceTe.DynamicPDF.LayoutEngine` - Template-based document layout and rendering
+
+## How It Works
+
+### 1. **Load Layout Template**
+```csharp
+DocumentLayout documentLayout = new DocumentLayout("../../../Invoice.dlex");
+```
+The application loads a predefined DLEX (DynamicPDF Layout) template from the `Invoice.dlex` file.
+
+### 2. **Prepare Data**
+```csharp
+InvoiceExampleData.Order order = InvoiceExampleData.Order11077;
+NameValueLayoutData layoutData = new NameValueLayoutData();
+layoutData.Add("OrderID", order.OrderID);
+layoutData.Add("OrderDate", order.OrderDate);
+// ... additional fields
+layoutData.Add("OrderDetails", order.OrderDetails);
+```
+Create a `NameValueLayoutData` collection and populate it with order information and line item details.
+
+### 3. **Generate Document**
+```csharp
+Document document = documentLayout.Layout(layoutData);
+document.Author = "DynamicPDF ReportWriter";
+document.Title = "Invoice Example";
+document.Draw("invoice.pdf");
+```
+The layout engine merges the data with the template, sets document metadata, and renders the output PDF.
+
+## Data Model
+
+### Order Class
+Represents a complete order with the following properties:
+- `OrderID` (int) - Unique order identifier
+- `OrderDate` (DateTime) - Date order was placed
+- `CustomerID` (string) - Customer identifier
+- `ShippedDate` (DateTime) - Date order was shipped
+- `ShipperName` (string) - Shipping carrier name
+- `BillTo` (string) - Billing address
+- `ShipTo` (string) - Shipping address
+- `Freight` (decimal) - Freight charges
+- `OrderDetails` (List<OrderDetail>) - Line items
+
+### OrderDetail Class
+Represents individual line items:
+- `ProductID` (int) - Product identifier
+- `ProductName` (string) - Product name/description
+- `Quantity` (int) - Order quantity
+- `UnitPrice` (decimal) - Price per unit
+
+## Running the Application
+
+### Build & Run
+```powershell
+# Navigate to project directory
+cd InvoiceReport
+
+# Build the project
+dotnet build
+
+# Run the application
+dotnet run
+```
+
+The application will generate an `invoice.pdf` file in the bin directory containing a formatted invoice based on sample order data.
+
+## Output
+
+The generated PDF includes:
+- Order details (Order ID, dates, customer info)
+- Billing and shipping addresses
+- Itemized line items with quantity and pricing
+- Freight charges
+- Professional formatting and layout as defined in `Invoice.dlex`
+
+## Key Features of ceTe.DynamicPDF Library
+
+This project leverages several powerful features:
+
+1. **Layout Engine** (`ceTe.DynamicPDF.LayoutEngine.DocumentLayout`)
+   - Template-based document design and generation
+   - Separation of design (DLEX) from data
+
+2. **Data Binding** (`ceTe.DynamicPDF.LayoutEngine.NameValueLayoutData`)
+   - Simple key-value data mapping to template fields
+   - Support for complex data types (nested collections for reports)
+
+3. **Document Class** (`ceTe.DynamicPDF.Document`)
+   - Metadata management (Author, Title, etc.)
+   - Multi-format output support
+
+4. **PDF Generation** (`document.Draw()`)
+   - Renders layout + data into production-ready PDF files
+   - Professional formatting and typography
+
+## Sample Data
+
+The project includes pre-loaded sample data (`Order11077`) with:
+- Sample order information
+- 11 line items with product details
+- Realistic business data for invoice generation
+
+## Layout Template (DLEX)
+
+The `Invoice.dlex` file is a DynamicPDF Layout definition that:
+- Defines the visual structure and formatting
+- Maps data fields to document elements
+- Handles pagination and conditional rendering
+- Can be edited using DynamicPDF Designer tools
+
+## API References
+
+### ceTe.DynamicPDF.LayoutEngine Namespace
+- **DocumentLayout** - Loads and manages DLEX templates
+  - Constructor: `DocumentLayout(string filePath)`
+  - Method: `Layout(NameValueLayoutData data)` → Returns `Document`
+
+- **NameValueLayoutData** - Data container for template binding
+  - Method: `Add(string key, object value)` - Adds data fields
+  - Supports scalar values and collections
+
+### ceTe.DynamicPDF Namespace
+- **Document** - Generated PDF document
+  - Properties: `Author`, `Title`, `Subject`, `Creator`, etc.
+  - Method: `Draw(string filePath)` - Saves PDF to file
+  - Method: `Draw(Stream stream)` - Outputs to stream
+
+## License
+
+This is a demonstration project. Refer to the ceTe.DynamicPDF.CoreSuite.NET license for usage terms.
+
+## Resources
+
+- [ceTe.DynamicPDF Official Documentation](https://www.dynamicpdf.com/developers/csharp)
+- [DynamicPDF Community Support](https://www.dynamicpdf.com/support)
+- [.NET 6 Documentation](https://docs.microsoft.com/dotnet/core/)
